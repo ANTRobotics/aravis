@@ -480,7 +480,7 @@ arv_gv_device_heartbeat_thread (void *data)
 				if (counter > 1)
 					arv_debug_device ("[GvDevice::Heartbeat] Tried %u times", counter);
 
-				if ((value & (ARV_GVBS_CONTROL_CHANNEL_PRIVILEGE_CONTROL |
+				if (((value | GUINT32_SWAP_LE_BE (value)) & (ARV_GVBS_CONTROL_CHANNEL_PRIVILEGE_CONTROL |
 					      ARV_GVBS_CONTROL_CHANNEL_PRIVILEGE_EXCLUSIVE)) == 0) {
 					arv_warning_device ("[GvDevice::Heartbeat] Control access lost");
 
